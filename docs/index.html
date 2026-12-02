@@ -467,6 +467,54 @@ table.dt.clean{font-size:14.5px}
   .itab td,.itab th{width:auto!important;min-width:0!important}
   .itab td.n,.itab th.n{text-align:right}
 }
+
+/* ---- story layout ---- */
+.chapnav{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 0 6px;background:linear-gradient(180deg,#eef2f8 70%,rgba(238,242,248,0));scrollbar-width:none}
+.chapnav::-webkit-scrollbar{display:none}
+.chapnav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 12px -8px rgba(19,32,58,.3)}
+.chapnav a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:4px}
+.chapnav a:hover{border-color:#9fb0cc}
+html{scroll-padding-top:64px}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:6px 0 14px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 12px 30px -20px rgba(19,32,58,.35);position:relative;overflow:hidden}
+.sc::after{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--sc,#8a97a8)}
+.sc.bad{--sc:linear-gradient(90deg,#e0383e,#f97316)}.sc.warn{--sc:linear-gradient(90deg,#f0a202,#f97316)}.sc.good{--sc:linear-gradient(90deg,#0e9f8a,#3a6fd8)}
+.sc-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sc-h h3{margin:0;font-size:18px}
+.sc-i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#f1f4fa}
+.sc p{margin:0 0 6px;font-size:14.5px;line-height:1.55}
+.sc p b{font-weight:700}
+.sc-link{font-weight:600;color:var(--blue);text-decoration:none}
+.more-ins{margin:4px 0 8px}
+.more-ins > summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px;margin-bottom:10px}
+.chapter{margin:34px 0 10px;padding-top:6px}
+.ch-head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;color:#fff;background:linear-gradient(120deg,var(--cc),color-mix(in srgb,var(--cc) 55%,#13203a));box-shadow:0 14px 30px -20px var(--cc)}
+.ch-n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+.ch-head h2{margin:0;font-size:24px;line-height:1.2}
+.ch-head p{margin:2px 0 0;opacity:.9;font-size:14.5px}
+.ch-key{margin:12px 0 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--cc) 9%,#fff);border:1px solid color-mix(in srgb,var(--cc) 25%,#fff);font-size:15px}
+.ch-key:empty{display:none}
+.ch-sub{color:var(--muted);font-size:13.5px;margin:-6px 0 12px}
+.chapter section,.chapter .sub-sec{margin:0 0 22px}
+.sub-h{font-size:17px;margin:0 0 10px}
+.sub-h small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.pcol.solo{max-width:none}
+.pcol.solo .plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px}
+.chapter .sec-h h2{font-size:18px}
+.afocus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.af{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:#fff;border:1px solid var(--line);border-left:6px solid var(--bad);border-radius:14px;padding:12px 14px}
+.af:hover{box-shadow:0 10px 24px -16px rgba(19,32,58,.45)}.af:focus-visible{outline:2px solid var(--blue)}
+.af-h{display:flex;align-items:center;gap:8px}
+.af-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--bad);font-size:12.5px;font-weight:700}
+.af-h b{font-size:15.5px}
+.af-v{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}.af-v b{font-size:26px}
+.af-v small.down{color:var(--bad);font-weight:600}.af-v small.up{color:var(--good);font-weight:600}
+.af p{margin:2px 0;font-size:13.5px;color:var(--muted)}
+.af .af-act{color:var(--ink);background:#eef2ff;border-radius:8px;padding:6px 10px;margin-top:6px}
+.af-go{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--blue)}
+@media (max-width:600px){.ch-head{padding:12px 14px}.ch-head h2{font-size:20px}.ch-n{width:38px;height:38px;font-size:19px}.chapter{margin-top:26px}}
+.filterbar{position:static!important}
+.chapnav a.flt{margin-left:auto;background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
 <body class="locked">
@@ -494,7 +542,7 @@ table.dt.clean{font-size:14.5px}
       <div class="verdict" id="verdict"><h2>กำลังสรุปผล…</h2></div>
     </div>
   </div>
-  <div class="filterbar">
+  <div class="filterbar" id="filters">
     <div class="wrap">
       <label>Region <select id="f-rr"><option value="">ทั้งหมด</option><option>BMA</option><option>UPC1</option><option>UPC2</option></select></label>
       <label>Area <select id="f-region"><option value="">ทั้งหมด</option></select></label>
@@ -508,54 +556,53 @@ table.dt.clean{font-size:14.5px}
 
 <main class="wrap">
 
-  <section id="insights">
-    <div class="sec-h"><h2>ดีขึ้นหรือแย่ลง และต้องทำอะไร</h2><p>สรุปจากการเทียบเดือนนี้กับเดือนก่อน เปลี่ยนตามตัวกรอง</p></div>
-    <ul class="ins" id="ins"></ul>
-  </section>
+  <nav class="chapnav" aria-label="ไปยังส่วน">
+    <a href="#summary">สรุป</a><a href="#ch-area"><b>1</b> พื้นที่</a><a href="#ch-shop"><b>2</b> สาขา</a><a href="#ch-staff"><b>3</b> Staff</a><a href="#ch-why"><b>4</b> สาเหตุ</a><a href="#ch-hist"><b>5</b> ย้อนหลัง</a><a class="flt" href="#filters">⚙ ตัวกรอง</a>
+  </nav>
 
-  <section id="plan">
-    <div class="sec-h"><h2>แผนพัฒนา: สาขาและ Staff ที่ต้อง Improve</h2><p id="plan-sub"></p></div>
+  <section id="summary">
+    <div class="story" id="story"></div>
     <div class="plan-sum" id="plan-sum"></div>
-    <div class="tbgrid">
-      <div class="pcol"><div class="pcol-h"><h3>🏪 สาขาที่ต้อง Improve ก่อน</h3><button class="copy" type="button" data-copy="shop">คัดลอกรายการ</button></div><ol class="plist" id="plan-shop"></ol></div>
-      <div class="pcol"><div class="pcol-h"><h3>👤 Staff ที่ต้อง Coach ก่อน</h3><button class="copy" type="button" data-copy="staff">คัดลอกรายการ</button></div><ol class="plist" id="plan-staff"></ol></div>
-    </div>
-    <details class="rules"><summary>วิธีเลือกและจัดลำดับ</summary><p id="plan-rules"></p></details>
+    <details class="more-ins"><summary>ดูข้อสังเกตทั้งหมด</summary>
+
+    <div class="sec-h" hidden><h2>ข้อสังเกต</h2><p>สรุปจากการเทียบเดือนนี้กับเดือนก่อน เปลี่ยนตามตัวกรอง</p></div>
+    <ul class="ins" id="ins"></ul>
+
+    </details>
   </section>
 
-  <section id="rr">
-    <div class="sec-h"><h2><span class="step">1</span>ราย Region: BMA · UPC1 · UPC2</h2><p>เดือนก่อน → เดือนนี้ · คลิกการ์ดเพื่อเจาะดู Area ของ Region นั้น</p></div>
+  <section class="chapter" id="ch-area" style="--cc:#3a6fd8">
+    <header class="ch-head"><span class="ch-n">1</span><div><h2>พื้นที่</h2><p>Region และ Area ไหนต้องโฟกัส?</p></div></header>
+    <p class="ch-key" id="ch-area-key"></p>
+
+    <div class="sec-h"><h2>Region: BMA · UPC1 · UPC2</h2><p>เดือนก่อน → เดือนนี้ · คลิกการ์ดเพื่อเจาะดู Area ของ Region นั้น</p></div>
     <div class="rrgrid" id="rr-cards"></div>
     <p class="read" id="read-rr"></p>
-  </section>
+    <div class="sub-sec">
+      <h3 class="sub-h">🎯 Area ที่ต้องโฟกัสก่อน</h3>
+      <div class="afocus" id="afocus"></div>
+    </div>
 
-  <section id="history">
-    <div class="sec-h"><h2>ย้อนหลังรายเดือน</h2><p>% สมบูรณ์ทุกเดือนที่มีข้อมูล · คลิกจุดเพื่อเลือกเป็นเดือนที่ดู</p></div>
-    <div class="panel"><div class="legend" id="hist-legend"></div><div class="chart" id="hist" style="min-height:240px"></div><p class="read" id="read-hist"></p>
-      <h3 class="tg-h" style="margin-top:18px">ตารางผลงานย้อนหลัง: % สมบูรณ์ ราย Region และ Area</h3>
-      <p class="count">สีเขียวคือผ่านเป้า เหลืองคือต่ำกว่าเป้า แดงคือต่ำกว่า <span id="mx-urgent"></span> · ตัวเล็กคือเปลี่ยนจากเดือนก่อน · กรอบเข้มคือเดือนที่เลือก · คลิกชื่อเพื่อกรอง</p>
-      <div class="tw" style="border:none"><table class="mx" id="mx"></table></div></div>
-  </section>
-
-  <section id="regions">
-    <div class="sec-h"><h2><span class="step">2</span>ราย Area</h2><p>เดือนก่อน → เดือนนี้ · คลิก Area เพื่อเจาะดูสาขา</p></div>
+    <div class="sec-h"><h2>ราย Area</h2><p>เดือนก่อน → เดือนนี้ · คลิก Area เพื่อเจาะดูสาขา</p></div>
     <div class="panel">
       <div class="legend"><span><i style="background:var(--prev)"></i><span class="m-prev">เดือนก่อน</span></span><span><i style="background:var(--good)"></i>เดือนนี้ ดีขึ้น</span><span><i style="background:var(--bad)"></i>เดือนนี้ แย่ลง</span><span><i class="sq" style="background:none;border-left:2px dashed var(--faint);border-radius:0;width:2px"></i>เป้าหมาย</span></div>
       <div class="db" id="db-region"></div>
       <p class="read" id="read-region"></p>
     </div>
+
   </section>
 
-  <section id="targets">
-    <div class="sec-h"><h2><span class="step">3</span>ชี้เป้าราย Shop และราย Staff</h2><p>สถานะจาก % สมบูรณ์เดือนนี้และการเปลี่ยนจากเดือนก่อน · กดการ์ดเพื่อกรองตาราง</p></div>
-    <div class="grid2">
-      <div><h3 class="tg-h">สาขา</h3><div class="tiles" id="tiles-shop"></div></div>
-      <div><h3 class="tg-h">Staff</h3><div class="tiles" id="tiles-staff"></div></div>
+  <section class="chapter" id="ch-shop" style="--cc:#0e9f8a">
+    <header class="ch-head"><span class="ch-n">2</span><div><h2>สาขา</h2><p>สาขาไหนต้อง Improve ก่อน และพลาดเรื่องอะไร?</p></div></header>
+    <p class="ch-key" id="ch-shop-key"></p>
+    <p class="ch-sub" id="plan-sub"></p>
+    <div class="sub-sec"><div class="pcol solo">
+<div class="pcol-h"><h3>🏪 สาขาที่ต้อง Improve ก่อน</h3><button class="copy" type="button" data-copy="shop">คัดลอกรายการ</button></div><ol class="plist" id="plan-shop"></ol></div></div>
+    <div class="sub-sec">
+      <h3 class="sub-h">สถานะทุกสาขา <small>กดการ์ดสถานะเพื่อกรองรายการด้านล่าง</small></h3>
+      <div class="tiles" id="tiles-shop"></div>
     </div>
-    <details class="rules"><summary>เกณฑ์สถานะ</summary><p id="rules"></p></details>
-  </section>
 
-  <section id="shops">
     <div class="sec-h"><h2>ราย Shop</h2><p>เรียงตามความเร่งด่วน · คลิกการ์ดเพื่อดู Staff ของสาขานั้น</p></div>
     <div class="ctrl">
       <label>สถานะ <select id="fs-tag"></select></label>
@@ -564,17 +611,26 @@ table.dt.clean{font-size:14.5px}
     <p class="count" id="fs-count"></p>
     <div class="cgrid" id="t-shop"></div>
     <button class="more" id="fs-more" type="button">แสดงเพิ่มอีก 30 แถว</button>
+    <details class="rules"><summary>เกณฑ์สถานะและวิธีจัดลำดับ</summary><p id="rules"></p><p id="plan-rules"></p></details>
+
   </section>
 
-  <section id="topbottom">
+  <section class="chapter" id="ch-staff" style="--cc:#ec6a1e">
+    <header class="ch-head"><span class="ch-n">3</span><div><h2>Staff</h2><p>ใครต้อง Coach ก่อน และต้องสอนเรื่องอะไร?</p></div></header>
+    <p class="ch-key" id="ch-staff-key"></p>
+    <div class="sub-sec"><div class="pcol solo">
+<div class="pcol-h"><h3>👤 Staff ที่ต้อง Coach ก่อน</h3><button class="copy" type="button" data-copy="staff">คัดลอกรายการ</button></div><ol class="plist" id="plan-staff"></ol></div></div>
+
     <div class="sec-h"><h2>Top 10 และ Bottom 10 Staff</h2><p id="tb-sub">เรียงตาม % สมบูรณ์ เฉพาะ Staff ที่มีเอกสารตั้งแต่ 10 ฉบับ · คลิกชื่อเพื่อดูรายละเอียดสาเหตุ</p></div>
     <div class="tbgrid">
       <div class="tbcol top"><h3>🏆 Top 10 ทำได้ดีที่สุด</h3><ol class="tbl" id="tb-top"></ol></div>
       <div class="tbcol bot"><h3>⚠️ Bottom 10 ต้องติดตาม</h3><ol class="tbl" id="tb-bot"></ol></div>
     </div>
-  </section>
+    <div class="sub-sec">
+      <h3 class="sub-h">สถานะ Staff ทั้งหมด <small>กดการ์ดสถานะเพื่อกรองรายการด้านล่าง</small></h3>
+      <div class="tiles" id="tiles-staff"></div>
+    </div>
 
-  <section id="staff">
     <div class="sec-h"><h2>ราย Staff</h2><p>เรียงตามความเร่งด่วน · คลิกการ์ดเพื่อดูรายละเอียดสาเหตุของ Staff คนนั้น · ค้นหาด้วยรหัสหรือชื่อได้</p></div>
     <div class="ctrl">
       <label>สถานะ <select id="ft-tag"></select></label>
@@ -583,11 +639,13 @@ table.dt.clean{font-size:14.5px}
     <p class="count" id="ft-count"></p>
     <div class="cgrid" id="t-staff"></div>
     <button class="more" id="ft-more" type="button">แสดงเพิ่มอีก 50 แถว</button>
+
   </section>
 
-  <div class="divider"><h2>วิเคราะห์เพิ่มเติม</h2><p>สาเหตุ แนวโน้มรายวัน ช่องทาง และความเร็วในการตรวจ เทียบเดือนก่อน</p></div>
+  <section class="chapter" id="ch-why" style="--cc:#7c3aed">
+    <header class="ch-head"><span class="ch-n">4</span><div><h2>สาเหตุ</h2><p>เอกสารไม่สมบูรณ์เพราะอะไร และเกิดบ่อยขึ้นไหม?</p></div></header>
+    <p class="ch-key" id="ch-why-key"></p>
 
-  <section id="why">
     <div class="sec-h"><h2>สาเหตุ: เกิดบ่อยขึ้นหรือน้อยลง</h2><p>ต่อเอกสาร 100 ฉบับ เพื่อเทียบได้แม้จำนวนเอกสารสองเดือนไม่เท่ากัน</p></div>
     <div class="grid2">
       <div class="panel">
@@ -602,14 +660,7 @@ table.dt.clean{font-size:14.5px}
         <div class="pb" id="pb-item"></div>
       </div>
     </div>
-  </section>
 
-  <section id="trend">
-    <div class="sec-h"><h2>รายวัน: % สมบูรณ์ต่อเนื่องสองเดือน</h2><p>แท่งคือจำนวนเอกสาร เส้นคือ % สมบูรณ์ เส้นประคือเป้าหมาย</p></div>
-    <div class="panel"><div class="chart" id="daily"></div><p class="read" id="read-daily"></p></div>
-  </section>
-
-  <section id="dims">
     <div class="sec-h"><h2>เทียบตามช่องทางและประเภทงาน</h2><p>% สมบูรณ์ เดือนก่อน → เดือนนี้</p></div>
     <div class="grid2">
       <div class="panel"><h3 class="tg-h">Channel</h3><div class="db" id="db-channel"></div></div>
@@ -617,11 +668,25 @@ table.dt.clean{font-size:14.5px}
       <div class="panel"><h3 class="tg-h">Smart Doc</h3><div class="db" id="db-smartdoc"></div></div>
       <div class="panel"><h3 class="tg-h">ประเภทการนำส่ง</h3><div class="db" id="db-delivery"></div></div>
     </div>
-  </section>
 
-  <section id="tat">
     <div class="sec-h"><h2>ความเร็วในการตรวจ</h2><p>จำนวนวันจากวันทำรายการถึงตรวจเสร็จ</p></div>
     <div class="panel" id="tat-box"></div>
+
+  </section>
+
+  <section class="chapter" id="ch-hist" style="--cc:#0f766e">
+    <header class="ch-head"><span class="ch-n">5</span><div><h2>ย้อนหลัง</h2><p>แนวโน้มเป็นอย่างไรเมื่อเทียบกับเดือนก่อนๆ?</p></div></header>
+    <p class="ch-key" id="ch-hist-key"></p>
+
+    <div class="sec-h"><h2>ย้อนหลังรายเดือน</h2><p>% สมบูรณ์ทุกเดือนที่มีข้อมูล · คลิกจุดเพื่อเลือกเป็นเดือนที่ดู</p></div>
+    <div class="panel"><div class="legend" id="hist-legend"></div><div class="chart" id="hist" style="min-height:240px"></div><p class="read" id="read-hist"></p>
+      <h3 class="tg-h" style="margin-top:18px">ตารางผลงานย้อนหลัง: % สมบูรณ์ ราย Region และ Area</h3>
+      <p class="count">สีเขียวคือผ่านเป้า เหลืองคือต่ำกว่าเป้า แดงคือต่ำกว่า <span id="mx-urgent"></span> · ตัวเล็กคือเปลี่ยนจากเดือนก่อน · กรอบเข้มคือเดือนที่เลือก · คลิกชื่อเพื่อกรอง</p>
+      <div class="tw" style="border:none"><table class="mx" id="mx"></table></div></div>
+
+    <div class="sec-h"><h2>รายวัน: % สมบูรณ์ต่อเนื่องสองเดือน</h2><p>แท่งคือจำนวนเอกสาร เส้นคือ % สมบูรณ์ เส้นประคือเป้าหมาย</p></div>
+    <div class="panel"><div class="chart" id="daily"></div><p class="read" id="read-daily"></p></div>
+
   </section>
 
   <p class="foot" id="foot">ข้อมูล: ไฟล์ DPS ล่าสุด · สรุปเป็นยอดรวม ไม่มีข้อมูลลูกค้าและชื่อพนักงาน · สร้างด้วย scripts/build_data.py</p>
@@ -832,6 +897,7 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
     targets(M);
     topBottom(M);
     plan(M, K);
+    story(M, K);
   }
 
   /* hero gauge */
@@ -1271,6 +1337,67 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
     try { await navigator.clipboard.writeText(t); b.textContent = 'คัดลอกแล้ว ✓'; } catch (e) { b.textContent = 'คัดลอกไม่ได้'; }
     setTimeout(() => { b.textContent = 'คัดลอกรายการ'; }, 1800);
   }));
+
+  /* ---- story: summary + chapter keys + area focus ---- */
+  function story(M, K) {
+    const box = P('story'); box.replaceChildren();
+    const rc = ok('regionCmp') ? D('regionCmp') : [], rr = ok('rrCmp') ? D('rrCmp') : [];
+    const rsn = ok('reasonCmp') ? D('reasonCmp') : [], itm = ok('itemCmp') ? D('itemCmp') : [];
+    const sh = ok('shopCmp') ? D('shopCmp') : [], st = ok('staffCmp') ? D('staffCmp') : [];
+    const d = M.prev ? r1(K.cur.pct - K.prev.pct) : null;
+    const worseA = rc.filter((x) => x.delta < 0).length, belowA = rc.filter((x) => x.cur != null && x.cur < GOAL).length;
+    const card = (cls, icon, title, lines) => { const c = el('article', 'sc ' + cls); const h = el('div', 'sc-h'); h.append(el('span', 'sc-i', icon), el('h3', null, title)); c.append(h);
+      lines.forEach((l) => { const pEl = el('p'); (Array.isArray(l) ? l : [l]).forEach((part) => pEl.append(part)); c.append(pEl); }); box.append(c); };
+    const B = (t) => el('b', null, t);
+    // 1. situation
+    const s1 = [[`% สมบูรณ์ ${ml(M.cur)} `, B(pct(K.cur.pct)), d == null ? '' : ` (${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} จุดจาก ${ml(M.prev)})`],
+      [K.cur.pct < GOAL ? `ต่ำกว่าเป้า ${GOAL}% อยู่ ${(GOAL - K.cur.pct).toFixed(1)} จุด · ` : `ผ่านเป้า ${GOAL}% · `, `เอกสารไม่สมบูรณ์ `, B(num(K.cur.bad) + ' ฉบับ')]];
+    if (rc.length) s1.push(M.prev ? [`Area แย่ลง `, B(`${worseA} จาก ${rc.length}`), ` · ต่ำกว่าเป้า ${belowA} Area`] : [`Area ต่ำกว่าเป้า `, B(`${belowA} จาก ${rc.length}`)]);
+    card(K.cur.pct >= GOAL ? 'good' : d != null && d < 0 ? 'bad' : 'warn', '📊', 'สถานการณ์', s1);
+    // 2. why
+    const top = rsn[0]; const s2 = [];
+    if (top) s2.push(['สาเหตุอันดับหนึ่ง ', B(top.key.replace('_', ' ')), ` ${top.cur.toFixed(1)} ครั้งต่อ 100 ฉบับ` + (M.prev ? ` (${top.delta > 0 ? '▲' : '▼'} ${Math.abs(top.delta).toFixed(1)})` : '')]);
+    if (K.cur.bad) s2.push(['X Flag (ไม่แนบ/ไม่ครบ) คิดเป็น ', B(pct(100 * K.cur.xflag / K.cur.bad)), ' ของเอกสารไม่สมบูรณ์']);
+    if (itm.length) s2.push(['ที่พบบ่อย: ' + itm.slice(0, 3).map((x) => x.key).join(', ')]);
+    card('warn', '🔍', 'ทำไม', s2);
+    // 3. action
+    const s3 = [];
+    const fa = rc.filter((x) => x.cur_n >= 30).sort((x, y) => (x.cur ?? 999) - (y.cur ?? 999))[0];
+    if (fa && !dash.params().region) s3.push(['พื้นที่: ', B(fa.key), ` ${pct(fa.cur)}`]);
+    const ps = sh.filter((r) => r.cur_total >= MIN_SHOP && r.cur_pct < GOAL).sort((x, y) => y.cur_bad - x.cur_bad)[0];
+    if (ps) s3.push(['สาขา: ', B(ps.shop), ` ไม่สมบูรณ์ ${num(ps.cur_bad)} ฉบับ`]);
+    const pst = st.filter((r) => r.cur_total >= MIN_STAFF && r.cur_pct < GOAL).sort((x, y) => y.cur_bad - x.cur_bad)[0];
+    if (pst) s3.push(['Staff: ', B(NAMES[pst.staff_id] || pst.staff_id), ` ${pct(pst.cur_pct)}`]);
+    s3.push([el('a', 'sc-link', 'ดูแผนพัฒนาทั้งหมด ↓')]); s3[s3.length - 1][0].href = '#ch-shop';
+    card('good', '✅', 'เริ่มแก้ที่ไหน', s3);
+    // chapter keys
+    const key = (id, parts) => { const e = P(id + '-key'); if (!e) return; e.replaceChildren(); parts.forEach((x) => e.append(x)); };
+    if (rr.length) { const lo = [...rr].sort((x, y) => (x.cur ?? 999) - (y.cur ?? 999))[0];
+      key('ch-area', [M.prev ? `${rr.filter((x) => x.delta < 0).length} จาก 3 Region และ ${worseA} จาก ${rc.length} Area แย่ลง · ต่ำสุดคือ ` : `ต่ำกว่าเป้า ${belowA} จาก ${rc.length} Area · Region ต่ำสุดคือ `, B(`${lo.rr} ${pct(lo.cur)}`)]); }
+    const urgS = sh.filter((x) => x.tag === 'เร่งด่วน').length, wS = sh.filter((x) => x.tag === 'แย่ลง').length;
+    key('ch-shop', ['สาขาเร่งด่วน ', B(num(urgS)), M.prev ? ` · แย่ลง ${num(wS)}` : '', ` จาก ${num(sh.length)} สาขา · เริ่มจาก 10 สาขาที่มีเอกสารไม่สมบูรณ์มากที่สุดด้านล่าง`]);
+    const urgT = st.filter((x) => x.tag === 'เร่งด่วน').length;
+    key('ch-staff', ['Staff เร่งด่วน ', B(num(urgT)), ` คน จาก ${num(st.length)} · coach 10 คนแรกตามเรื่องที่พลาด`]);
+    if (top) key('ch-why', [B(top.key.replace('_', ' ')), ` เป็นสาเหตุหลัก` + (M.prev ? (top.delta > 0 ? ' และเกิดบ่อยขึ้น' : ' และเกิดน้อยลง') : '')]);
+    if (ok('monthly')) { const mo = D('monthly').filter((x) => x.pct != null); key('ch-hist', [`มีข้อมูล ${mo.length} เดือน · ` + mo.map((x) => `${ml(x.month)} ${pct(x.pct)}`).join(' → ')]); }
+    // area focus
+    const af = P('afocus'); if (af) { af.replaceChildren();
+      const fRows = dash.data('facts').status === 'ok' ? dash.data('facts').data : [];
+      const pick = rc.filter((x) => x.cur_n >= 30 && x.cur != null && x.cur < GOAL).sort((x, y) => (x.cur - y.cur)).slice(0, 3);
+      if (!pick.length) af.append(el('p', 'count', 'ทุก Area ในตัวกรองนี้ผ่านเป้าแล้ว 👍'));
+      pick.forEach((a, i) => {
+        const g = d3.rollup(fRows.filter((r) => r.month === M.cur && r.region === a.key && r.result !== 'complete'), (v) => d3.sum(v, (r) => +r.n), (r) => r.reason);
+        const tr = [...g].sort((x, y) => y[1] - x[1])[0];
+        const c = el('button', 'af'); c.type = 'button';
+        const h = el('div', 'af-h'); h.append(el('span', 'af-n', String(i + 1)), el('b', null, a.key));
+        const v = el('div', 'af-v'); const big = el('b', null, pct(a.cur)); big.style.color = a.cur >= URGENT ? '#b7791f' : 'var(--bad)'; v.append(big);
+        if (a.delta != null) v.append(el('small', a.delta < 0 ? 'down' : 'up', `${arrow(a.delta)} ${Math.abs(a.delta).toFixed(1)} จุด`));
+        c.append(h, v, el('p', null, `ไม่สมบูรณ์ ${num(a.cur_bad)} ฉบับ` + (tr ? ` · ส่วนใหญ่ ${tr[0].replace('_', ' ')} (${tr[1]})` : '')), el('p', 'af-act', '→ ' + (tr ? ACT[tr[0]] || ACT['อื่นๆ'] : ACT['อื่นๆ'])), el('span', 'af-go', 'ดูสาขาใน Area นี้ →'));
+        c.addEventListener('click', () => { dash.setParams({ region: a.key, shop: '' }); P('ch-shop').scrollIntoView({ behavior: 'smooth' }); });
+        af.append(c);
+      });
+    }
+  }
 
   const TB_MIN = 10;
   function topBottom(M) {
