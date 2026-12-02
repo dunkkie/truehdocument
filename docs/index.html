@@ -91,6 +91,7 @@ tr.detail td{background:#f6f8ff;padding:10px 14px 14px}
 /* body */
 main{padding:24px 20px 60px}
 section{margin:0 0 28px}
+.sec-h,.chapter,#summary{scroll-margin-top:64px}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px}
 .sec-h h2{font-size:21px;font-weight:700;margin:0}
 .sec-h p{margin:0;color:var(--muted);font-size:14px}
@@ -583,7 +584,7 @@ html{scroll-padding-top:64px}
       <div class="afocus" id="afocus"></div>
     </div>
 
-    <div class="sec-h"><h2>ราย Area</h2><p>เดือนก่อน → เดือนนี้ · คลิก Area เพื่อเจาะดูสาขา</p></div>
+    <div class="sec-h" id="regions"><h2>ราย Area</h2><p>เดือนก่อน → เดือนนี้ · คลิก Area เพื่อเจาะดูสาขา</p></div>
     <div class="panel">
       <div class="legend"><span><i style="background:var(--prev)"></i><span class="m-prev">เดือนก่อน</span></span><span><i style="background:var(--good)"></i>เดือนนี้ ดีขึ้น</span><span><i style="background:var(--bad)"></i>เดือนนี้ แย่ลง</span><span><i class="sq" style="background:none;border-left:2px dashed var(--faint);border-radius:0;width:2px"></i>เป้าหมาย</span></div>
       <div class="db" id="db-region"></div>
@@ -603,7 +604,7 @@ html{scroll-padding-top:64px}
       <div class="tiles" id="tiles-shop"></div>
     </div>
 
-    <div class="sec-h"><h2>ราย Shop</h2><p>เรียงตามความเร่งด่วน · คลิกการ์ดเพื่อดู Staff ของสาขานั้น</p></div>
+    <div class="sec-h" id="shops"><h2>ราย Shop</h2><p>เรียงตามความเร่งด่วน · คลิกการ์ดเพื่อดู Staff ของสาขานั้น</p></div>
     <div class="ctrl">
       <label>สถานะ <select id="fs-tag"></select></label>
       <label>ค้นหา <input id="fs-q" type="search" placeholder="ชื่อหรือรหัสสาขา"></label>
@@ -631,7 +632,7 @@ html{scroll-padding-top:64px}
       <div class="tiles" id="tiles-staff"></div>
     </div>
 
-    <div class="sec-h"><h2>ราย Staff</h2><p>เรียงตามความเร่งด่วน · คลิกการ์ดเพื่อดูรายละเอียดสาเหตุของ Staff คนนั้น · ค้นหาด้วยรหัสหรือชื่อได้</p></div>
+    <div class="sec-h" id="staff"><h2>ราย Staff</h2><p>เรียงตามความเร่งด่วน · คลิกการ์ดเพื่อดูรายละเอียดสาเหตุของ Staff คนนั้น · ค้นหาด้วยรหัสหรือชื่อได้</p></div>
     <div class="ctrl">
       <label>สถานะ <select id="ft-tag"></select></label>
       <label>ค้นหา <input id="ft-q" type="search" placeholder="รหัส ชื่อ Staff หรือสาขา"></label>
@@ -856,6 +857,13 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
 
   /* filters */
   const P = (k) => document.getElementById(k);
+  let goT = null;
+  const goTo = (k) => {
+    const go = (b) => { const e = P(k); if (e) e.scrollIntoView({ behavior: b, block: 'start' }); };
+    go('smooth'); clearTimeout(goT);
+    // หน้าจอวาดใหม่หลังเปลี่ยนตัวกรอง ความสูงเปลี่ยน จึงเลื่อนซ้ำให้ตรงตำแหน่ง
+    goT = setTimeout(() => go('auto'), 450); setTimeout(() => go('auto'), 1100);
+  };
   P('f-rr').addEventListener('change', (e) => dash.setParams({ rr: e.target.value, region: '', shop: '' }));
   P('f-region').addEventListener('change', (e) => dash.setParams({ region: e.target.value, shop: '' }));
   P('f-shop').addEventListener('change', (e) => dash.setParams({ shop: e.target.value }));
@@ -1114,7 +1122,7 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
       fact('Shop เร่งด่วน', num(r.urgent));
       if (M.prev) fact('Shop แย่ลง', num(r.worse)); else fact('Shop ต่ำกว่าเป้า', num(r.below));
       b.append(facts, el('span', 'go', p.rr === r.rr ? 'กดอีกครั้งเพื่อดูทุก Region' : 'ดู Area ของ ' + r.rr));
-      b.addEventListener('click', () => { dash.setParams({ rr: p.rr === r.rr ? '' : r.rr, region: '', shop: '' }); if (p.rr !== r.rr) P('regions').scrollIntoView({ behavior: 'smooth' }); });
+      b.addEventListener('click', () => { dash.setParams({ rr: p.rr === r.rr ? '' : r.rr, region: '', shop: '' }); if (p.rr !== r.rr) goTo('regions'); });
       box.append(b);
     });
     const rd = P('read-rr'); rd.replaceChildren();
@@ -1321,8 +1329,8 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
         if (ti.length) why.append(el('small', 'pi-det', 'เช่น ' + ti.slice(0, 2).map(([k, n]) => `${k} ${n}`).join(', ')));
         li.append(why, el('p', 'pi-act', '→ ' + (ACT[main] || ACT['อื่นๆ'])));
         li.addEventListener('click', () => {
-          if (kind === 'shop') { dash.setParams({ shop: r.shop_code }); P('staff').scrollIntoView({ behavior: 'smooth' }); }
-          else { P(S.staff.tag).value = ''; P(S.staff.q).value = r.staff_id; OPEN.add(r.shop_code + '|' + r.staff_id); S.staff.limit = S.staff.step; targets(M); P('staff').scrollIntoView({ behavior: 'smooth' }); }
+          if (kind === 'shop') { dash.setParams({ shop: r.shop_code }); goTo('staff'); }
+          else { P(S.staff.tag).value = ''; P(S.staff.q).value = r.staff_id; OPEN.add(r.shop_code + '|' + r.staff_id); S.staff.limit = S.staff.step; targets(M); goTo('staff'); }
         });
         ol.append(li);
         lines.push(`${i + 1}. ${kind === 'shop' ? r.shop + ' (' + r.shop_code + ', ' + r.region + ')' : (NAMES[r.staff_id] || r.staff_id) + ' (' + r.staff_id + ', ' + r.shop + ')'} | % สมบูรณ์ ${pct(r.cur_pct)}${M.prev && r.delta != null ? ' (' + sgn(r.delta, ' จุด') + ')' : ''} | ไม่สมบูรณ์ ${r.cur_bad}/${r.cur_total} | พลาดเรื่อง ${main.replace('_', ' ')}${ti.length ? ': ' + ti.map(([k, n]) => k + ' ' + n).join(', ') : ''} | ทำ: ${ACT[main] || ACT['อื่นๆ']}`);
@@ -1393,7 +1401,7 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
         const v = el('div', 'af-v'); const big = el('b', null, pct(a.cur)); big.style.color = a.cur >= URGENT ? '#b7791f' : 'var(--bad)'; v.append(big);
         if (a.delta != null) v.append(el('small', a.delta < 0 ? 'down' : 'up', `${arrow(a.delta)} ${Math.abs(a.delta).toFixed(1)} จุด`));
         c.append(h, v, el('p', null, `ไม่สมบูรณ์ ${num(a.cur_bad)} ฉบับ` + (tr ? ` · ส่วนใหญ่ ${tr[0].replace('_', ' ')} (${tr[1]})` : '')), el('p', 'af-act', '→ ' + (tr ? ACT[tr[0]] || ACT['อื่นๆ'] : ACT['อื่นๆ'])), el('span', 'af-go', 'ดูสาขาใน Area นี้ →'));
-        c.addEventListener('click', () => { dash.setParams({ region: a.key, shop: '' }); P('ch-shop').scrollIntoView({ behavior: 'smooth' }); });
+        c.addEventListener('click', () => { dash.setParams({ region: a.key, shop: '' }); goTo('ch-shop'); });
         af.append(c);
       });
     }
@@ -1419,7 +1427,7 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
         if (M.prev) val.append(el('small', r.delta > 0 ? 'up' : r.delta < 0 ? 'down' : '', r.delta == null ? 'ไม่มีข้อมูลเดือนก่อน' : `${arrow(r.delta)} ${Math.abs(r.delta).toFixed(1)} จุด`));
         b.append(rk, who, val);
         if (kind === 'bot' && r.reasons.length) { const ch = el('span', 'rchips tbr'); r.reasons.slice(0, 3).forEach(([kk, n]) => { const x = el('span', 'rc', `${kk.replace('_', ' ')} ${n}`); x.style.setProperty('--c', RCOL[kk] || '#8a97a8'); ch.append(x); }); b.append(ch); }
-        b.addEventListener('click', () => { P(S.staff.tag).value = ''; P(S.staff.q).value = r.staff_id; OPEN.add(r.shop_code + '|' + r.staff_id); S.staff.limit = S.staff.step; targets(M); P('staff').scrollIntoView({ behavior: 'smooth' }); });
+        b.addEventListener('click', () => { P(S.staff.tag).value = ''; P(S.staff.q).value = r.staff_id; OPEN.add(r.shop_code + '|' + r.staff_id); S.staff.limit = S.staff.step; targets(M); goTo('staff'); });
         li.append(b); ol.append(li);
       });
     };
@@ -1433,7 +1441,7 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
       const cnt = d3.rollup(d.data, (v) => v.length, (r) => r.tag);
       const tiles = P('tiles-' + k); tiles.replaceChildren(...TAGS.filter((t) => t !== 'เดือนนี้ไม่มีงาน' && (M.prev || (t !== 'แย่ลง' && t !== 'ดีขึ้น'))).map((t) => {
         const b = el('button', 'tile ' + TCLS[t]); b.type = 'button'; b.append(el('div', 'n', num(cnt.get(t) || 0)), el('div', 'l', t));
-        b.addEventListener('click', () => { P(s.tag).value = t; s.limit = s.step; targets(M); P(k === 'shop' ? 'shops' : 'staff').scrollIntoView({ behavior: 'smooth' }); });
+        b.addEventListener('click', () => { P(s.tag).value = t; s.limit = s.step; targets(M); goTo(k === 'shop' ? 'shops' : 'staff'); });
         return b;
       }));
       const tag = P(s.tag).value, q = P(s.q).value.trim().toLowerCase();
@@ -1472,7 +1480,7 @@ dash.calc('regionList', { inputs: ['facts'], fn: (facts) => [...new Set(filt(fac
         else r.reasons.slice(0, 3).forEach(([kk, n]) => { const x = el('span', 'rc', `${kk.replace('_', ' ')} ${n}`); x.style.setProperty('--c', RCOL[kk] || '#8a97a8'); cz.append(x); });
         card.append(top, mid, cz);
         const go = () => {
-          if (k === 'shop') { dash.setParams({ shop: p.shop === r.shop_code ? '' : r.shop_code }); P('staff').scrollIntoView({ behavior: 'smooth' }); }
+          if (k === 'shop') { dash.setParams({ shop: p.shop === r.shop_code ? '' : r.shop_code }); goTo('staff'); }
           else { OPEN.has(key) ? OPEN.delete(key) : OPEN.add(key); targets(M); }
         };
         card.addEventListener('click', go); card.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
